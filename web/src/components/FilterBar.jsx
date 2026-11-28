@@ -70,6 +70,7 @@ export default function FilterBar({
         <input
           id="filter-processor"
           type="text"
+          autoComplete="off"
           placeholder="e.g. Xeon Gold 6526Y"
           value={filters.processor}
           onChange={(e) => update("processor", e.target.value)}
@@ -87,6 +88,7 @@ export default function FilterBar({
         <input
           id="filter-system"
           type="text"
+          autoComplete="off"
           placeholder="e.g. R770"
           value={filters.system}
           onChange={(e) => update("system", e.target.value)}
@@ -105,6 +107,8 @@ export default function FilterBar({
           <input
             id="filter-min-cores"
             type="number"
+            inputMode="numeric"
+            aria-label="Min cores"
             placeholder="Min"
             value={filters.minCores}
             onChange={(e) => update("minCores", e.target.value)}
@@ -114,6 +118,8 @@ export default function FilterBar({
           <input
             id="filter-max-cores"
             type="number"
+            inputMode="numeric"
+            aria-label="Max cores"
             placeholder="Max"
             value={filters.maxCores}
             onChange={(e) => update("maxCores", e.target.value)}
@@ -132,6 +138,7 @@ export default function FilterBar({
         <input
           id="filter-min-peak"
           type="number"
+          inputMode="numeric"
           placeholder="0"
           value={filters.minPeak}
           onChange={(e) => update("minPeak", e.target.value)}
@@ -149,6 +156,7 @@ export default function FilterBar({
         <input
           id="filter-min-base"
           type="number"
+          inputMode="numeric"
           placeholder="0"
           value={filters.minBase}
           onChange={(e) => update("minBase", e.target.value)}
@@ -197,6 +205,7 @@ export default function FilterBar({
         <div
           className={`flex flex-col gap-2 overflow-hidden transition-all ${expanded ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}
           id="filter-content"
+          inert={!expanded}
         >
           {filterContent}
         </div>
