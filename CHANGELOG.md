@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.9] - 2026-11-28
+
 ### Fixed
 
 - Release workflow: the MCP wheel/sdist are now stamped with the tag version at
