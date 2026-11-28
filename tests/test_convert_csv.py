@@ -9,7 +9,7 @@ import pytest
 # Add scripts to path so we can import the module
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
-from convert_csv import SUITES, extract_result_url, parse_numeric, process_row, slugify
+from convert_csv import SUITES, assign_slugs, extract_result_url, parse_numeric, process_row, slugify
 
 # --- slugify ---
 
@@ -34,7 +34,27 @@ class TestSlugify:
 # --- parse_numeric ---
 
 
+class TestAssignSlugs:
+    def test_colliding_names_get_distinct_slugs(self):
+        slugs = assign_slugs(["POWER7", "POWER7+", "Power7"])
+        assert len(set(slugs.values())) == 3
+
+    def test_deterministic_regardless_of_input_order(self):
+        names = ["POWER7+", "POWER7", "Power7"]
+        assert assign_slugs(names) == assign_slugs(reversed(names))
+
+    def test_non_colliding_names_keep_plain_slug(self):
+        assert assign_slugs(["AMD EPYC 9654"]) == {"AMD EPYC 9654": "amd-epyc-9654"}
+
+    def test_empty_slug_falls_back(self):
+        assert assign_slugs(["+++"]) == {"+++": "processor"}
+
+
 class TestParseNumeric:
+    @pytest.mark.parametrize("value", ["inf", "-Infinity", "1e400", "nan"])
+    def test_non_finite_returns_none(self, value):
+        assert parse_numeric(value) is None
+
     def test_integer(self):
         assert parse_numeric("42") == 42
         assert isinstance(parse_numeric("42"), int)

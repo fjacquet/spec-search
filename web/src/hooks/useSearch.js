@@ -43,7 +43,7 @@ export function useSearch(data, filters, sortConfig, page, pageSize) {
 
     // Sort
     const { key, direction } = sortConfig;
-    filtered = [...filtered].sort((a, b) => {
+    filtered = filtered.toSorted((a, b) => {
       const av = a[key];
       const bv = b[key];
       if (av == null && bv == null) return 0;

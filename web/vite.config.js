@@ -3,8 +3,34 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+// GitHub Pages cannot set headers, so ship the CSP as a <meta> in the built
+// HTML only (the dev server needs inline scripts for HMR).
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'", // React style attributes
+  "img-src 'self' data: blob:", // chart/PNG export
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+
+const cspMeta = {
+  name: "csp-meta",
+  apply: "build",
+  transformIndexHtml: (html) =>
+    html.replace(
+      "<head>",
+      `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+    ),
+};
+
 export default defineConfig({
   plugins: [
+    cspMeta,
     react(),
     tailwindcss(),
     VitePWA({
