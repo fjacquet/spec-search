@@ -23,6 +23,7 @@ describe("ResultsTable headers", () => {
     const sorted = document.querySelectorAll("th[aria-sort]");
     expect(sorted).toHaveLength(1);
     expect(sorted[0].getAttribute("aria-sort")).toBe("ascending");
+    expect(sorted[0].textContent).toContain("Vendor");
   });
 
   it("sorts via a keyboard-reachable button", () => {

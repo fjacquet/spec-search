@@ -80,7 +80,7 @@ export default function ResultsTable({
       aria-labelledby="results-caption"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-slate-200 dark:border-surface-700"
+      className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary-500 rounded-lg border border-slate-200 dark:border-surface-700"
     >
       <table className="w-full border-collapse text-sm max-[479px]:text-xs">
         <caption id="results-caption" className="sr-only">

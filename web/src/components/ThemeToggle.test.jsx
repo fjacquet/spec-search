@@ -29,3 +29,10 @@ describe("ThemeToggle", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 });
+
+describe("ThemeToggle group", () => {
+  it("is named Theme via its legend", () => {
+    render(<ThemeToggle />);
+    expect(screen.getByRole("group", { name: "Theme" })).toBeDefined();
+  });
+});

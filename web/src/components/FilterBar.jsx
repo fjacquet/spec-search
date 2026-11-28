@@ -98,6 +98,7 @@ export default function FilterBar({
 
       <div className="flex flex-col gap-1 max-[767px]:w-full">
         <label
+          id="filter-cores-label"
           htmlFor="filter-min-cores"
           className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
         >
@@ -108,18 +109,20 @@ export default function FilterBar({
             id="filter-min-cores"
             type="number"
             inputMode="numeric"
-            aria-label="Min cores"
             placeholder="Min"
             value={filters.minCores}
             onChange={(e) => update("minCores", e.target.value)}
             className="field w-[90px] max-[767px]:w-auto max-[767px]:min-h-11 max-[767px]:text-base max-[767px]:flex-1 max-[767px]:min-w-0"
           />
-          <span>-</span>
+          <span aria-hidden="true">-</span>
+          <span id="filter-max-cores-name" className="sr-only">
+            Max
+          </span>
           <input
             id="filter-max-cores"
             type="number"
             inputMode="numeric"
-            aria-label="Max cores"
+            aria-labelledby="filter-cores-label filter-max-cores-name"
             placeholder="Max"
             value={filters.maxCores}
             onChange={(e) => update("maxCores", e.target.value)}
@@ -138,7 +141,7 @@ export default function FilterBar({
         <input
           id="filter-min-peak"
           type="number"
-          inputMode="numeric"
+          inputMode="decimal"
           placeholder="0"
           value={filters.minPeak}
           onChange={(e) => update("minPeak", e.target.value)}
@@ -156,7 +159,7 @@ export default function FilterBar({
         <input
           id="filter-min-base"
           type="number"
-          inputMode="numeric"
+          inputMode="decimal"
           placeholder="0"
           value={filters.minBase}
           onChange={(e) => update("minBase", e.target.value)}
