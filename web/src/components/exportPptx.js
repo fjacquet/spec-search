@@ -150,7 +150,7 @@ export function buildSlideData(systemA, systemB, suite) {
 }
 
 function svgToBase64Png(svgEl, prepareFn) {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const { clone, w, h } = prepareFn(svgEl);
     const scale = 2;
     const url = URL.createObjectURL(
@@ -169,6 +169,10 @@ function svgToBase64Png(svgEl, prepareFn) {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
       resolve({ data: canvas.toDataURL("image/png"), aspect: w / h });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Chart image failed to render"));
     };
     img.src = url;
   });

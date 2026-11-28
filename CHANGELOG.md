@@ -28,6 +28,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security (web): build-only Content-Security-Policy `<meta>` (no inline scripts,
   `object-src 'none'`, `base-uri 'none'`); clipboard copy failures no longer
   raise an unhandled rejection; `mobile-web-app-capable` meta added.
+- Data pipeline: per-processor slugs are now unique. 14 processor-name pairs
+  across suites (e.g. `POWER7`/`POWER7+`, `SPARC64 X`/`X+`, case/spacing variants)
+  slugified identically and the later file silently overwrote the earlier one,
+  so `processors/<slug>.json` held only one of the two processors. Collisions get
+  a `-2` suffix; `parse_numeric` no longer crashes on `inf`/`1e400`.
+- PPTX/PNG chart export: a chart image that fails to load now rejects (and frees
+  its blob URL) instead of hanging the export silently.
 
 ## [1.11.6] - 2026-11-05
 

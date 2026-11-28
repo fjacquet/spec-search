@@ -172,8 +172,28 @@ def parse_numeric(value: str) -> float | int | None:
         if f == int(f):
             return int(f)
         return f
-    except ValueError:
+    except (ValueError, OverflowError):  # "inf"/"1e400" overflow int()
         return None
+
+
+def assign_slugs(names) -> dict[str, str]:
+    """Map each processor name to a unique slug.
+
+    Distinct names can slugify identically (POWER7 vs POWER7+, case or spacing
+    variants); without this the later file silently overwrites the earlier one.
+    Names are processed in sorted order so the result is deterministic.
+    """
+    used: set[str] = set()
+    slugs: dict[str, str] = {}
+    for name in sorted(names):
+        base = slugify(name) or "processor"
+        slug, n = base, 2
+        while slug in used:
+            slug = f"{base}-{n}"
+            n += 1
+        used.add(slug)
+        slugs[name] = slug
+    return slugs
 
 
 def extract_result_url(disclosures_html: str, url_pattern: re.Pattern) -> str | None:
@@ -280,10 +300,9 @@ def process_suite(suite_id: str, suite_config: dict) -> None:
         if r["processor"]:
             processor_groups[r["processor"]].append(r)
 
-    index = {}
+    index = assign_slugs(processor_groups)
     for proc_name, proc_results in processor_groups.items():
-        slug = slugify(proc_name)
-        index[proc_name] = slug
+        slug = index[proc_name]
 
         proc_file = os.path.join(processors_dir, f"{slug}.json")
         proc_data = {

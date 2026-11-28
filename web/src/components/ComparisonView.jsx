@@ -262,6 +262,7 @@ function exportBothCharts(containerEl, filename) {
         anchor.click();
       }
     };
+    img.onerror = () => URL.revokeObjectURL(url);
     img.src = url;
   });
 }

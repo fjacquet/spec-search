@@ -99,7 +99,7 @@ git commit -m "data: update SPEC CPU2017 results ($(date +%Y-%m-%d))"
 1. **Column selection** — Maps 16 of 35 CSV columns to camelCase JSON keys
 2. **Type coercion** — Parses numeric fields (cores, MHz, results) from strings
 3. **URL extraction** — Pulls result detail URLs from the HTML `Disclosures` column
-4. **Slugification** — Converts processor names to filesystem-safe slugs for per-processor files
+4. **Slugification** — Converts processor names to filesystem-safe slugs for per-processor files; names whose slugs collide (e.g. `POWER7` / `POWER7+`) get a `-2`, `-3`… suffix in sorted-name order, so no file is overwritten — always resolve the file through `processors/index.json`
 5. **Deduplication** — Skips rows missing benchmark or processor fields
 
 ## Automation (CI/CD)
