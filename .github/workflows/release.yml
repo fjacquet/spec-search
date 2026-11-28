@@ -81,9 +81,14 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      # pyproject.toml's version is not bumped per release (see CHANGELOG); stamp the
+      # wheel with the tag so the artifact matches the release. --frozen keeps uv.lock
+      # untouched. Nothing is committed back.
       - name: Build MCP server package
         working-directory: mcp_server
-        run: uv build
+        run: |
+          uv version "${GITHUB_REF_NAME#v}" --frozen
+          uv build
 
       - name: Build web app
         working-directory: web
@@ -95,5 +100,7 @@ jobs:
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           generate_release_notes: true
+          # uv build also writes dist/.gitignore: attach only the real artifacts.
           files: |
-            mcp_server/dist/*
+            mcp_server/dist/*.whl
+            mcp_server/dist/*.tar.gz

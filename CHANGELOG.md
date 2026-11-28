@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Release workflow: the MCP wheel/sdist are now stamped with the tag version at
+  build time (`uv version "${GITHUB_REF_NAME#v}" --frozen`) instead of the stale
+  `1.11.1` in `mcp_server/pyproject.toml`, and only `*.whl` / `*.tar.gz` are
+  attached, so the stray `dist/.gitignore` is no longer published as
+  `default.gitignore`. v1.11.2–v1.11.8 shipped `spec_search_mcp-1.11.1` artifacts.
+
 ## [1.11.8] - 2026-11-28
 
 ### Changed
@@ -37,6 +45,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a `-2` suffix; `parse_numeric` no longer crashes on `inf`/`1e400`.
 - PPTX/PNG chart export: a chart image that fails to load now rejects (and frees
   its blob URL) instead of hanging the export silently.
+
+## [1.11.7] - 2026-11-20
+
+### Changed
+
+- Dependencies refreshed to clear security advisories: npm lockfile update and
+  `uv` lockfiles (dnspython, opentelemetry-api); grouped dev-dependency bumps in
+  `web/`; `softprops/action-gh-release` bumped.
 
 ## [1.11.6] - 2026-11-05
 
