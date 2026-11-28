@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `aria-sort`, a caption and a focusable scroll region; collapsed filter panel
   is `inert`; filter inputs gained labels/`inputMode`/`autoComplete`; theme
   toggle no longer duplicates accessible names.
+- Accessibility: skip link and `<main>` landmark, `aria-pressed` on suite
+  buttons, global `:focus-visible` outline, `prefers-reduced-motion` support.
 
 ## [1.11.6] - 2026-11-05
 
