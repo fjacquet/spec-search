@@ -283,6 +283,14 @@ class TestSearchBenchmarksCpu2017:
         assert len(results) == 2
         assert all("EPYC" in r["processor"] for r in results)
 
+    @pytest.mark.parametrize("pattern", ["(", "[", ".*", "(a+)+$"])
+    def test_text_filters_are_literal_not_regex(self, pattern):
+        # Regex metacharacters must neither raise nor match everything (ReDoS guard).
+        assert search_benchmarks(processor=pattern) == []
+        assert search_benchmarks(os_filter=pattern) == []
+        res = compare_processors(pattern, pattern)
+        assert res["processor1"]["matches"] == 0
+
     def test_filter_min_cores(self):
         results = search_benchmarks(min_cores=64)
         assert len(results) == 3

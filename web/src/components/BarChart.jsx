@@ -96,9 +96,12 @@ export default function BarChart({ systems, labelA, labelB }) {
         viewBox={`0 0 ${width} ${height}`}
         className="w-full max-w-[400px]"
         role="img"
-        aria-label="Bar chart comparing system metrics"
+        aria-label="Bar chart comparing system metrics (same values in the comparison table)"
       >
-        <title>Bar chart comparing system metrics</title>
+        <title>
+          Bar chart comparing system metrics (same values in the comparison
+          table)
+        </title>
         {rows.map((row, i) => {
           const y = i * (rowHeight + GAP * 2) + 20;
           const widthA = (row.valA / row.max) * MAX_BAR;

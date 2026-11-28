@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   toggle no longer duplicates accessible names.
 - Accessibility: skip link and `<main>` landmark, `aria-pressed` on suite
   buttons, global `:focus-visible` outline, `prefers-reduced-motion` support.
+- Accessibility: result cards no longer nest a link inside a button; pagination is
+  a `nav` landmark with a live page indicator; the comparison grid is a real
+  `<table>` (the text alternative for the charts).
+- Security (MCP): `processor` / `os_filter` / `compare_processors` text filters
+  now match literally (`regex=False`); regex metacharacters used to raise or
+  match everything and allowed pathological patterns (ReDoS).
+- Security (web): build-only Content-Security-Policy `<meta>` (no inline scripts,
+  `object-src 'none'`, `base-uri 'none'`); clipboard copy failures no longer
+  raise an unhandled rejection; `mobile-web-app-capable` meta added.
 
 ## [1.11.6] - 2026-11-05
 

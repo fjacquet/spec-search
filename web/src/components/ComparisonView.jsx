@@ -63,51 +63,67 @@ function DesktopGrid({ systems, fields, suite }) {
   const [asIs, toBe] = systems;
 
   return (
-    <div className="grid grid-cols-[140px_1fr_1fr_120px] overflow-hidden rounded-lg border border-slate-200 dark:border-surface-700">
-      <div className={GRID_COL_HEADER} />
-      <div className={GRID_COL_HEADER}>
-        As-Is: {asIs.processor ?? "System A"}
-      </div>
-      <div className={GRID_COL_HEADER}>
-        To-Be: {toBe.processor ?? "System B"}
-      </div>
-      <div className={GRID_COL_HEADER}>Change</div>
+    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-surface-700">
+      <table className="w-full border-collapse text-left">
+        <caption className="sr-only">
+          Side-by-side comparison of As-Is and To-Be systems
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className={`w-[140px] ${GRID_COL_HEADER}`}>
+              <span className="sr-only">Field</span>
+            </th>
+            <th scope="col" className={GRID_COL_HEADER}>
+              As-Is: {asIs.processor ?? "System A"}
+            </th>
+            <th scope="col" className={GRID_COL_HEADER}>
+              To-Be: {toBe.processor ?? "System B"}
+            </th>
+            <th scope="col" className={`w-[120px] ${GRID_COL_HEADER}`}>
+              Change
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {fields.map((field) => {
+            const valAsIs = asIs[field.key];
+            const valToBe = toBe[field.key];
+            const delta = field.numeric ? formatDelta(valToBe, valAsIs) : null;
 
-      {fields.map((field) => {
-        const valAsIs = asIs[field.key];
-        const valToBe = toBe[field.key];
-        const delta = field.numeric ? formatDelta(valToBe, valAsIs) : null;
+            let classAsIs = GRID_VALUE;
+            let classToBe = GRID_VALUE;
+            let changeClass = GRID_CHANGE;
+            if (delta && delta.diff > 0) {
+              classToBe += BETTER;
+              classAsIs += WORSE;
+              changeClass += BETTER;
+            } else if (delta && delta.diff < 0) {
+              classToBe += WORSE;
+              classAsIs += BETTER;
+              changeClass += WORSE;
+            }
 
-        let classAsIs = GRID_VALUE;
-        let classToBe = GRID_VALUE;
-        let changeClass = GRID_CHANGE;
-        if (delta && delta.diff > 0) {
-          classToBe += BETTER;
-          classAsIs += WORSE;
-          changeClass += BETTER;
-        } else if (delta && delta.diff < 0) {
-          classToBe += WORSE;
-          classAsIs += BETTER;
-          changeClass += WORSE;
-        }
-
-        return (
-          <div key={field.key} style={{ display: "contents" }}>
-            <div className={GRID_LABEL}>{field.label}</div>
-            <div className={classAsIs}>
-              {formatValue(field, valAsIs, suite)}
-            </div>
-            <div className={classToBe}>
-              {formatValue(field, valToBe, suite)}
-            </div>
-            <div className={changeClass}>
-              {delta && delta.diff !== 0
-                ? `${delta.sign}${delta.diff}${delta.pct ? ` (${delta.sign}${delta.pct}%)` : ""}`
-                : "\u2014"}
-            </div>
-          </div>
-        );
-      })}
+            return (
+              <tr key={field.key}>
+                <th scope="row" className={`text-left ${GRID_LABEL}`}>
+                  {field.label}
+                </th>
+                <td className={classAsIs}>
+                  {formatValue(field, valAsIs, suite)}
+                </td>
+                <td className={classToBe}>
+                  {formatValue(field, valToBe, suite)}
+                </td>
+                <td className={changeClass}>
+                  {delta && delta.diff !== 0
+                    ? `${delta.sign}${delta.diff}${delta.pct ? ` (${delta.sign}${delta.pct}%)` : ""}`
+                    : "\u2014"}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -273,10 +289,14 @@ export default function ComparisonView({ systems, onClose, onSwap }) {
         : (toBe[f.key] ?? ""),
     ]);
     const tsv = [header, ...rows].map((r) => r.join("\t")).join("\n");
-    navigator.clipboard.writeText(tsv).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    navigator.clipboard
+      .writeText(tsv)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      // Clipboard can be denied (permissions, insecure context): fail quietly.
+      .catch(() => {});
   }
 
   return (

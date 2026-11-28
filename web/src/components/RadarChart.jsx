@@ -116,9 +116,12 @@ export default function RadarChart({ systems, labelA, labelB }) {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className="w-full max-w-[320px]"
         role="img"
-        aria-label="Radar chart comparing system metrics"
+        aria-label="Radar chart comparing system metrics (same values in the comparison table)"
       >
-        <title>Radar chart comparing system metrics</title>
+        <title>
+          Radar chart comparing system metrics (same values in the comparison
+          table)
+        </title>
         {/* Grid rings */}
         {[1, 2, 3, 4].map((level) => {
           const r = (level / RINGS) * RADIUS;

@@ -1,6 +1,9 @@
 export default function Pagination({ page, totalPages, onPageChange }) {
   return (
-    <div className="mt-4 flex flex-wrap items-center justify-center gap-2 p-3 max-[767px]:gap-1">
+    <nav
+      aria-label="Pagination"
+      className="mt-4 flex flex-wrap items-center justify-center gap-2 p-3 max-[767px]:gap-1"
+    >
       <button
         type="button"
         className="btn enabled:hover:border-primary-500 enabled:hover:bg-primary-500 enabled:hover:text-white dark:enabled:hover:border-primary-300 dark:enabled:hover:bg-primary-300 dark:enabled:hover:text-surface-900 max-[767px]:min-h-11 max-[767px]:min-w-11"
@@ -17,7 +20,10 @@ export default function Pagination({ page, totalPages, onPageChange }) {
       >
         Prev
       </button>
-      <span className="text-sm text-slate-500 dark:text-slate-400 max-[767px]:order-first max-[767px]:mb-1 max-[767px]:w-full max-[767px]:text-center">
+      <span
+        aria-live="polite"
+        className="text-sm text-slate-500 dark:text-slate-400 max-[767px]:order-first max-[767px]:mb-1 max-[767px]:w-full max-[767px]:text-center"
+      >
         Page {page} of {totalPages}
       </span>
       <button
@@ -36,6 +42,6 @@ export default function Pagination({ page, totalPages, onPageChange }) {
       >
         Last
       </button>
-    </div>
+    </nav>
   );
 }

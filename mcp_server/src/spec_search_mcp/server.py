@@ -116,7 +116,7 @@ def search_benchmarks(
     if vendor:
         df = df[df["vendor"].str.lower() == vendor.strip().lower()]
     if processor:
-        df = df[df["processor"].str.lower().str.contains(processor.lower(), na=False)]
+        df = df[df["processor"].str.lower().str.contains(processor.lower(), regex=False, na=False)]
     if min_cores is not None:
         df = df[df["cores"] >= min_cores]
     if max_cores is not None:
@@ -126,7 +126,7 @@ def search_benchmarks(
     if min_base_result is not None:
         df = df[df["baseResult"] >= min_base_result]
     if os_filter:
-        df = df[df["os"].str.lower().str.contains(os_filter.lower(), na=False)]
+        df = df[df["os"].str.lower().str.contains(os_filter.lower(), regex=False, na=False)]
 
     sort_col = SORT_COLUMNS.get(sort_by, "peakResult")
     if sort_col not in df.columns:
@@ -182,8 +182,8 @@ def compare_processors(
     if benchmark:
         df = df[df["benchmark"].str.upper() == benchmark.upper()]
 
-    p1 = df[df["processor"].str.lower().str.contains(processor1.lower(), na=False)]
-    p2 = df[df["processor"].str.lower().str.contains(processor2.lower(), na=False)]
+    p1 = df[df["processor"].str.lower().str.contains(processor1.lower(), regex=False, na=False)]
+    p2 = df[df["processor"].str.lower().str.contains(processor2.lower(), regex=False, na=False)]
 
     return {
         "processor1": {
