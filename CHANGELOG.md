@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.8] - 2026-11-28
+
 ### Changed
 
 - Dependencies refreshed (web npm in-range update; Python `uv lock --upgrade`).
