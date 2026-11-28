@@ -27,6 +27,10 @@ function buildColumns(suite) {
   return cols;
 }
 
+const TH_BASE =
+  "sticky top-0 border-b-2 border-slate-200 bg-slate-50 font-semibold dark:border-surface-700 dark:bg-surface-800";
+const TH = `${TH_BASE} whitespace-nowrap px-3 py-3 max-[479px]:px-2 max-[479px]:py-2`;
+
 export default function ResultsTable({
   data,
   sortConfig,
@@ -56,6 +60,13 @@ export default function ResultsTable({
     return sortConfig.direction === "asc" ? "▲" : "▼";
   };
 
+  const ariaSort = (key) =>
+    sortConfig.key !== key
+      ? undefined
+      : sortConfig.direction === "asc"
+        ? "ascending"
+        : "descending";
+
   const isDisabled = (row) => {
     if (selectedIds.has(row.id)) return false;
     if (selected.length >= 2) return true;
@@ -65,27 +76,41 @@ export default function ResultsTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-surface-700">
+    <section
+      aria-labelledby="results-caption"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable
+      tabIndex={0}
+      className="overflow-x-auto rounded-lg border border-slate-200 dark:border-surface-700"
+    >
       <table className="w-full border-collapse text-sm max-[479px]:text-xs">
+        <caption id="results-caption" className="sr-only">
+          SPEC benchmark results
+        </caption>
         <thead>
           <tr>
-            <th
-              className="w-10 text-center sticky top-0 cursor-pointer select-none whitespace-nowrap border-b-2 border-slate-200 bg-slate-50 px-3 py-3 font-semibold hover:text-primary-500 dark:border-surface-700 dark:bg-surface-800 dark:hover:text-primary-300 max-[479px]:px-2 max-[479px]:py-2"
-              aria-label="Select for comparison"
-            />
+            <th scope="col" className={`w-10 text-center ${TH}`}>
+              <span className="sr-only">Select for comparison</span>
+            </th>
             {COLUMNS.map((col) => (
               <th
                 key={col.key}
-                onClick={() => handleSort(col.key)}
-                className="sticky top-0 cursor-pointer select-none whitespace-nowrap border-b-2 border-slate-200 bg-slate-50 px-3 py-3 text-left font-semibold hover:text-primary-500 dark:border-surface-700 dark:bg-surface-800 dark:hover:text-primary-300 max-[479px]:px-2 max-[479px]:py-2"
+                scope="col"
+                aria-sort={ariaSort(col.key)}
+                className={`p-0 text-left ${TH_BASE}`}
               >
-                {col.label}
-                <span className="ml-1 text-[0.7rem]">
-                  {sortIndicator(col.key)}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => handleSort(col.key)}
+                  className="min-h-6 w-full cursor-pointer select-none whitespace-nowrap px-3 py-3 text-left font-semibold hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-primary-500 dark:hover:text-primary-300 max-[479px]:px-2 max-[479px]:py-2"
+                >
+                  {col.label}
+                  <span aria-hidden="true" className="ml-1 text-[0.7rem]">
+                    {sortIndicator(col.key)}
+                  </span>
+                </button>
               </th>
             ))}
-            <th className="sticky top-0 cursor-pointer select-none whitespace-nowrap border-b-2 border-slate-200 bg-slate-50 px-3 py-3 text-left font-semibold hover:text-primary-500 dark:border-surface-700 dark:bg-surface-800 dark:hover:text-primary-300 max-[479px]:px-2 max-[479px]:py-2">
+            <th scope="col" className={`text-left ${TH}`}>
               Link
             </th>
           </tr>
@@ -151,6 +176,6 @@ export default function ResultsTable({
           })}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies refreshed (web npm in-range update; Python `uv lock --upgrade`).
+
+### Fixed
+
+- Accessibility: results table headers are now keyboard-operable buttons with
+  `aria-sort`, a caption and a focusable scroll region; collapsed filter panel
+  is `inert`; filter inputs gained labels/`inputMode`/`autoComplete`; theme
+  toggle no longer duplicates accessible names.
+
 ## [1.11.6] - 2026-11-05
 
 ### Changed
