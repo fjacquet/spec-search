@@ -123,7 +123,7 @@ export default function ResultsTable({
             return (
               <tr
                 key={row.id}
-                className={`hover:bg-slate-50 dark:hover:bg-surface-700 ${checked ? "bg-primary-50 dark:bg-surface-700" : ""}`}
+                className={`${checked ? "bg-primary-50 dark:bg-surface-700" : "hover:bg-slate-50 dark:hover:bg-surface-700"}`}
               >
                 <td className="w-10 text-center whitespace-nowrap border-b border-slate-100 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2">
                   <input
@@ -157,7 +157,10 @@ export default function ResultsTable({
                       (row[col.key] ?? "—")
                     )}
                     {col.key === "processor" && row.id === topId && (
-                      <span className="badge-top ml-2">Top</span>
+                      <span className="badge-top ml-2">
+                        <span aria-hidden="true">Top</span>
+                        <span className="sr-only">(top result)</span>
+                      </span>
                     )}
                   </td>
                 ))}

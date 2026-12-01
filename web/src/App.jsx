@@ -222,12 +222,8 @@ export default function App() {
           <h1 className="text-xl font-semibold tracking-tight">
             {suite.name} Results
           </h1>
-          {/* biome-ignore lint/a11y/useSemanticElements: brief mandates div role=group; fieldset would need border/legend resets */}
-          <div
-            className="segmented ml-auto max-[479px]:ml-0"
-            role="group"
-            aria-label="Benchmark suite"
-          >
+          <fieldset className="segmented ml-auto min-w-0 max-[479px]:ml-0">
+            <legend className="sr-only">Benchmark suite</legend>
             {SUITE_IDS.map((id) => (
               <button
                 key={id}
@@ -239,7 +235,7 @@ export default function App() {
                 {getSuite(id).name}
               </button>
             ))}
-          </div>
+          </fieldset>
           <ThemeToggle />
           <span className="text-xs text-slate-500 dark:text-slate-400">
             {data.length.toLocaleString()} benchmark entries

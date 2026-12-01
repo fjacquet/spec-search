@@ -24,7 +24,12 @@ export default function ResultCard({
       >
         <div className="mb-0.5 text-[0.95rem] font-bold">
           {row.processor ?? "—"}
-          {isTop && <span className="badge-top ml-2">Top</span>}
+          {isTop && (
+            <span className="badge-top ml-2">
+              <span aria-hidden="true">Top</span>
+              <span className="sr-only">(top result)</span>
+            </span>
+          )}
         </div>
         <div className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">
           {row.vendor ?? "—"} — {row.system ?? "—"}

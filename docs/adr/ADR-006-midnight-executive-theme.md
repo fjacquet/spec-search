@@ -1,6 +1,8 @@
 # ADR-006: Adopt vatlas "Midnight Executive" theme (web + PPTX)
 
 **Status**: Accepted
+
+Amended by [ADR-009](ADR-009-clean-modern-ui.md) (on-screen styling)
 **Date**: 2026-05-24
 
 ## Context

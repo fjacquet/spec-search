@@ -47,10 +47,10 @@ describe("ResultsTable Top badge", () => {
     );
   it("shows Top badge for topId row", () => {
     renderWith("1");
-    expect(screen.getByText("Top")).toBeTruthy();
+    expect(screen.getByText("(top result)")).toBeTruthy();
   });
   it("shows no badge when topId is null", () => {
     renderWith(null);
-    expect(screen.queryByText("Top")).toBeNull();
+    expect(screen.queryByText("(top result)")).toBeNull();
   });
 });
