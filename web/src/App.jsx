@@ -213,21 +213,25 @@ export default function App() {
         >
           Skip to results
         </a>
-        <header className="mb-6 flex items-baseline gap-4 border-b-2 border-slate-200 pb-4 dark:border-surface-700 max-[479px]:mb-4 max-[479px]:flex-col max-[479px]:gap-1 max-[479px]:pb-3">
+        <header className="mb-6 flex items-center gap-3 max-[479px]:mb-4 max-[479px]:flex-col max-[479px]:items-start max-[479px]:gap-2">
           <img
             src={`${import.meta.env.BASE_URL}logo.svg`}
             alt="SPEC Search"
-            className="h-10 w-10 shrink-0 max-[479px]:h-8 max-[479px]:w-8"
+            className="h-8 w-8 shrink-0 rounded-full"
           />
-          <h1 className="text-2xl font-bold max-[479px]:text-xl">
+          <h1 className="text-xl font-semibold tracking-tight">
             {suite.name} Results
           </h1>
-          <div className="ml-auto flex gap-1">
+          <div
+            className="segmented ml-auto max-[479px]:ml-0"
+            role="group"
+            aria-label="Benchmark suite"
+          >
             {SUITE_IDS.map((id) => (
               <button
                 key={id}
                 type="button"
-                className={`cursor-pointer rounded border px-3 py-1 text-xs transition-colors ${id === suiteId ? "border-primary-500 bg-primary-500 text-white dark:border-primary-300 dark:bg-primary-300 dark:text-surface-900" : "border-slate-200 bg-transparent text-slate-500 hover:border-primary-500 hover:text-primary-500 dark:border-surface-700 dark:text-slate-400 dark:hover:border-primary-300 dark:hover:text-primary-300"}`}
+                className="segmented-item"
                 aria-pressed={id === suiteId}
                 onClick={() => handleSuiteChange(id)}
               >
@@ -236,7 +240,7 @@ export default function App() {
             ))}
           </div>
           <ThemeToggle />
-          <span className="text-sm text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             {data.length.toLocaleString()} benchmark entries
           </span>
         </header>
