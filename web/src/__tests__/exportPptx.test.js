@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { pptxColors } from "../theme/tokens.js";
 
-// Mock pptxgenjs before importing the module under test
+// Mock pptxgenjs-plus before importing the module under test
 const mockWriteFile = vi.fn().mockResolvedValue(undefined);
 const mockAddText = vi.fn();
 const mockAddImage = vi.fn();
@@ -14,7 +14,7 @@ const mockAddSlide = vi.fn().mockReturnValue({
   addShape: mockAddShape,
 });
 
-vi.mock("pptxgenjs", () => {
+vi.mock("pptxgenjs-plus", () => {
   return {
     default: class MockPptxGenJS {
       shapes = { LINE: "LINE" };

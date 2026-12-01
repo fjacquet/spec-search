@@ -200,7 +200,7 @@ export async function exportToPptx({
     suite,
   );
 
-  const PptxGenJS = (await import("pptxgenjs")).default;
+  const PptxGenJS = (await import("pptxgenjs-plus")).default;
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
   pptx.author = "spec-search";
