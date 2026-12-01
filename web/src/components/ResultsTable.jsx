@@ -28,7 +28,7 @@ function buildColumns(suite) {
 }
 
 const TH_BASE =
-  "sticky top-0 border-b border-slate-200 bg-slate-100/80 text-[0.7rem] font-semibold uppercase tracking-wide text-slate-500 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
+  "sticky top-0 border-b border-slate-200 bg-slate-100/80 text-[0.7rem] font-semibold uppercase tracking-wide text-slate-600 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
 const TH = `${TH_BASE} whitespace-nowrap px-3 py-3 max-[479px]:px-2 max-[479px]:py-2`;
 
 export default function ResultsTable({
