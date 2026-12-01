@@ -16,7 +16,7 @@
     "lint:fix": "biome check --fix ."
   },
   "dependencies": {
-    "pptxgenjs": "^4.0.1",
+    "pptxgenjs-plus": "^4.3.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

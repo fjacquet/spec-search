@@ -55,7 +55,7 @@ export const chartSeries = {
 
 const bare = (hex) => hex.replace("#", "");
 
-/** PPTX (pptxgenjs) convention: hex WITHOUT a leading '#'. */
+/** PPTX (pptxgenjs-plus) convention: hex WITHOUT a leading '#'. */
 export const pptxColors = {
   asIs: bare(COLORS.primary500), //  navy
   toBe: bare(COLORS.accent500), //   gold

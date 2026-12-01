@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- PPTX export now uses `pptxgenjs-plus` (actively maintained fork, 4.3.8) instead of `pptxgenjs` 4.0.1 (no release since 2025-06). Same API; output verified.
+
 ## [1.12.0] - 2026-12-01
 
 ### Changed
