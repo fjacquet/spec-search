@@ -37,6 +37,7 @@ export default function ResultsTable({
   onSort,
   selected = [],
   onToggleSelection,
+  topId = null,
 }) {
   const suite = useSuite();
   const COLUMNS = buildColumns(suite);
@@ -154,6 +155,9 @@ export default function ResultsTable({
                       </span>
                     ) : (
                       (row[col.key] ?? "—")
+                    )}
+                    {col.key === "processor" && row.id === topId && (
+                      <span className="badge-top ml-2">Top</span>
                     )}
                   </td>
                 ))}

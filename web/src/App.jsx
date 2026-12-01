@@ -8,7 +8,7 @@ import ResultsTable from "./components/ResultsTable.jsx";
 import { ThemeToggle } from "./components/ThemeToggle.jsx";
 import { DEFAULT_SUITE, getSuite, SUITE_IDS } from "./constants/suites.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
-import { useSearch } from "./hooks/useSearch.js";
+import { topResultId, useSearch } from "./hooks/useSearch.js";
 import { SuiteContext } from "./hooks/useSuite.js";
 
 const EMPTY_FILTERS = {
@@ -178,6 +178,7 @@ export default function App() {
     page,
     PAGE_SIZE,
   );
+  const topId = topResultId(pageData, sortConfig, page);
 
   if (!data || !facets) {
     return (
@@ -261,6 +262,7 @@ export default function App() {
           {isDesktop ? (
             <ResultsTable
               data={pageData}
+              topId={topId}
               sortConfig={sortConfig}
               onSort={handleSort}
               selected={selected}
@@ -269,6 +271,7 @@ export default function App() {
           ) : (
             <ResultsList
               data={pageData}
+              topId={topId}
               sortConfig={sortConfig}
               onSort={handleSort}
               selected={selected}

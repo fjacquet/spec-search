@@ -1,7 +1,13 @@
 import { specUrl } from "../hooks/useSearch";
 import { useSuite } from "../hooks/useSuite.js";
 
-export default function ResultCard({ row, selected, disabled, onToggle }) {
+export default function ResultCard({
+  row,
+  selected,
+  disabled,
+  onToggle,
+  isTop = false,
+}) {
   const suite = useSuite();
   const isSelected = selected;
 
@@ -18,6 +24,7 @@ export default function ResultCard({ row, selected, disabled, onToggle }) {
       >
         <div className="mb-0.5 text-[0.95rem] font-bold">
           {row.processor ?? "—"}
+          {isTop && <span className="badge-top ml-2">Top</span>}
         </div>
         <div className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">
           {row.vendor ?? "—"} — {row.system ?? "—"}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { topResultId } from "../hooks/useSearch.js";
 
 // We can't use the hook directly outside React, so test the core logic inline.
 // The hook is a thin wrapper around filter/sort/paginate — we test that logic here.
@@ -222,5 +223,31 @@ describe("paginate", () => {
   it("returns empty for out-of-range page", () => {
     const result = paginate(MOCK_DATA, 10, 50);
     expect(result).toHaveLength(0);
+  });
+});
+
+describe("topResultId", () => {
+  const rows = [{ id: "a" }, { id: "b" }];
+  it("returns first id on page 1 sorted by score desc", () => {
+    expect(topResultId(rows, { key: "peakResult", direction: "desc" }, 1)).toBe(
+      "a",
+    );
+    expect(topResultId(rows, { key: "baseResult", direction: "desc" }, 1)).toBe(
+      "a",
+    );
+  });
+  it("returns null off page 1, ascending, non-score sort, or empty", () => {
+    expect(
+      topResultId(rows, { key: "peakResult", direction: "desc" }, 2),
+    ).toBeNull();
+    expect(
+      topResultId(rows, { key: "peakResult", direction: "asc" }, 1),
+    ).toBeNull();
+    expect(
+      topResultId(rows, { key: "vendor", direction: "desc" }, 1),
+    ).toBeNull();
+    expect(
+      topResultId([], { key: "peakResult", direction: "desc" }, 1),
+    ).toBeNull();
   });
 });
