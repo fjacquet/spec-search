@@ -222,6 +222,7 @@ export default function App() {
           <h1 className="text-xl font-semibold tracking-tight">
             {suite.name} Results
           </h1>
+          {/* biome-ignore lint/a11y/useSemanticElements: brief mandates div role=group; fieldset would need border/legend resets */}
           <div
             className="segmented ml-auto max-[479px]:ml-0"
             role="group"
