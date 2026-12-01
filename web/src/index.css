@@ -38,7 +38,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-slate-900 antialiased dark:bg-surface-900 dark:text-slate-100;
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-surface-900 dark:text-slate-100;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.5;
   }
@@ -61,10 +61,10 @@
 
 @layer components {
   .panel {
-    @apply rounded-lg border border-slate-200 bg-white dark:border-surface-700 dark:bg-surface-800;
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-surface-700 dark:bg-surface-800;
   }
   .btn {
-    @apply cursor-pointer rounded border border-slate-200 bg-white px-3 py-2 text-sm
+    @apply cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium
       hover:bg-slate-100 disabled:cursor-default disabled:opacity-40
       dark:border-surface-700 dark:bg-surface-800 dark:hover:bg-surface-700;
   }
@@ -73,8 +73,32 @@
       dark:border-primary-300 dark:bg-primary-300 dark:text-surface-900;
   }
   .field {
-    @apply rounded border border-slate-200 bg-white px-2.5 py-1.5 text-sm
+    @apply rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm
+      focus:border-primary-400 focus:ring-2 focus:ring-primary-100
+      dark:border-surface-700 dark:bg-surface-800 dark:focus:ring-primary-700;
+  }
+  /* Standalone: use `field-search` alone, not with `field`. */
+  .field-search {
+    @apply w-full rounded-lg border border-slate-200 bg-white py-2.5 pr-3 pl-9 text-base shadow-sm
+      focus:border-primary-400 focus:ring-2 focus:ring-primary-100
+      dark:border-surface-700 dark:bg-surface-800 dark:focus:ring-primary-700;
+  }
+  .pill {
+    @apply rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm
       dark:border-surface-700 dark:bg-surface-800;
+  }
+  .segmented {
+    @apply inline-flex rounded-lg bg-slate-200 p-0.5 dark:bg-surface-700;
+  }
+  .segmented-item {
+    @apply cursor-pointer rounded-md px-3 py-1 text-xs text-slate-600 dark:text-slate-300;
+    &[aria-pressed="true"] {
+      @apply bg-white font-semibold text-slate-900 shadow-sm dark:bg-surface-900 dark:text-slate-100;
+    }
+  }
+  .badge-top {
+    @apply rounded-full bg-amber-100 px-1.5 py-0.5 text-[0.65rem] font-semibold text-amber-800
+      dark:bg-amber-900/40 dark:text-amber-200;
   }
   .num {
     @apply text-right font-mono tabular-nums;

@@ -33,3 +33,24 @@ describe("ResultsTable headers", () => {
     expect(onSort).toHaveBeenCalledWith({ key: "system", direction: "asc" });
   });
 });
+
+describe("ResultsTable Top badge", () => {
+  const renderWith = (topId) =>
+    render(
+      <ResultsTable
+        data={[row]}
+        sortConfig={{ key: "peakResult", direction: "desc" }}
+        onSort={() => {}}
+        onToggleSelection={() => {}}
+        topId={topId}
+      />,
+    );
+  it("shows Top badge for topId row", () => {
+    renderWith("1");
+    expect(screen.getByText("(top result)")).toBeTruthy();
+  });
+  it("shows no badge when topId is null", () => {
+    renderWith(null);
+    expect(screen.queryByText("(top result)")).toBeNull();
+  });
+});

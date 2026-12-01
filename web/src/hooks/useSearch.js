@@ -69,3 +69,11 @@ export function specUrl(resultUrl) {
   if (!resultUrl) return null;
   return `${SPEC_BASE}${resultUrl}`;
 }
+
+const SCORE_KEYS = ["peakResult", "baseResult"];
+
+export function topResultId(pageData, sortConfig, page) {
+  if (page !== 1 || sortConfig.direction !== "desc") return null;
+  if (!SCORE_KEYS.includes(sortConfig.key)) return null;
+  return pageData[0]?.id ?? null;
+}

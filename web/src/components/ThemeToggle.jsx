@@ -46,7 +46,7 @@ function Glyph({ pref }) {
 export function ThemeToggle() {
   const { preference, setPreference } = useTheme();
   return (
-    <fieldset className="flex items-center gap-1 rounded-md border border-slate-200 bg-white p-0.5 text-xs dark:border-surface-700 dark:bg-surface-900">
+    <fieldset className="flex items-center gap-1 rounded-full border border-slate-200 bg-white p-0.5 text-xs dark:border-surface-700 dark:bg-surface-900">
       <legend className="sr-only">Theme</legend>
       {PREFERENCES.map(({ key, label }) => {
         const active = preference === key;
@@ -56,7 +56,7 @@ export function ThemeToggle() {
             type="button"
             onClick={() => setPreference(key)}
             aria-pressed={active}
-            className={`flex items-center gap-1 rounded px-2 py-1 transition-colors ${
+            className={`flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors ${
               active
                 ? "bg-primary-100 text-primary-900 dark:bg-primary-700 dark:text-slate-100"
                 : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"

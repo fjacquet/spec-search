@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Web UI refreshed: clean modern look, search-first filter bar, segmented suite switcher, Top badge.
+
 ### Security
 
 - Bump web and Python dependencies; force `minimatch` >= 11.0.8 under `glob` (GHSA-c859-jr93-m5j4) and pick up `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m).

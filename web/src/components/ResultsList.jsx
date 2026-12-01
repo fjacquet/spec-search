@@ -28,6 +28,7 @@ export default function ResultsList({
   onSort,
   selected,
   onToggleSelection,
+  topId = null,
 }) {
   const suite = useSuite();
   const sortOptions = buildSortOptions(suite);
@@ -91,6 +92,7 @@ export default function ResultsList({
             selected={isSelected}
             disabled={disabled}
             onToggle={onToggleSelection}
+            isTop={row.id === topId}
           />
         );
       })}
