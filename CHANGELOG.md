@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Web UI refreshed: clean modern look, search-first filter bar, segmented suite switcher, Top badge.
+
 ## [1.11.9] - 2026-11-28
 
 ### Fixed
