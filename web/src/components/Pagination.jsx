@@ -6,7 +6,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
     >
       <button
         type="button"
-        className="btn enabled:hover:border-primary-500 enabled:hover:bg-primary-500 enabled:hover:text-white dark:enabled:hover:border-primary-300 dark:enabled:hover:bg-primary-300 dark:enabled:hover:text-surface-900 max-[767px]:min-h-11 max-[767px]:min-w-11"
+        className="btn min-w-9 rounded-full enabled:hover:border-primary-400 max-[767px]:min-h-11 max-[767px]:min-w-11"
         disabled={page <= 1}
         onClick={() => onPageChange(1)}
       >
@@ -14,7 +14,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
       </button>
       <button
         type="button"
-        className="btn enabled:hover:border-primary-500 enabled:hover:bg-primary-500 enabled:hover:text-white dark:enabled:hover:border-primary-300 dark:enabled:hover:bg-primary-300 dark:enabled:hover:text-surface-900 max-[767px]:min-h-11 max-[767px]:min-w-11"
+        className="btn min-w-9 rounded-full enabled:hover:border-primary-400 max-[767px]:min-h-11 max-[767px]:min-w-11"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
@@ -28,7 +28,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
       </span>
       <button
         type="button"
-        className="btn enabled:hover:border-primary-500 enabled:hover:bg-primary-500 enabled:hover:text-white dark:enabled:hover:border-primary-300 dark:enabled:hover:bg-primary-300 dark:enabled:hover:text-surface-900 max-[767px]:min-h-11 max-[767px]:min-w-11"
+        className="btn min-w-9 rounded-full enabled:hover:border-primary-400 max-[767px]:min-h-11 max-[767px]:min-w-11"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
       >
@@ -36,7 +36,7 @@ export default function Pagination({ page, totalPages, onPageChange }) {
       </button>
       <button
         type="button"
-        className="btn enabled:hover:border-primary-500 enabled:hover:bg-primary-500 enabled:hover:text-white dark:enabled:hover:border-primary-300 dark:enabled:hover:bg-primary-300 dark:enabled:hover:text-surface-900 max-[767px]:min-h-11 max-[767px]:min-w-11"
+        className="btn min-w-9 rounded-full enabled:hover:border-primary-400 max-[767px]:min-h-11 max-[767px]:min-w-11"
         disabled={page >= totalPages}
         onClick={() => onPageChange(totalPages)}
       >

@@ -28,7 +28,7 @@ function buildColumns(suite) {
 }
 
 const TH_BASE =
-  "sticky top-0 border-b-2 border-slate-200 bg-slate-50 font-semibold dark:border-surface-700 dark:bg-surface-800";
+  "sticky top-0 border-b border-slate-200 bg-slate-100/80 text-[0.7rem] font-semibold uppercase tracking-wide text-slate-500 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
 const TH = `${TH_BASE} whitespace-nowrap px-3 py-3 max-[479px]:px-2 max-[479px]:py-2`;
 
 export default function ResultsTable({
@@ -81,7 +81,7 @@ export default function ResultsTable({
       aria-labelledby="results-caption"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable
       tabIndex={0}
-      className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary-500 rounded-lg border border-slate-200 dark:border-surface-700"
+      className="panel overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary-500"
     >
       <table className="w-full border-collapse text-sm max-[479px]:text-xs">
         <caption id="results-caption" className="sr-only">
@@ -123,9 +123,9 @@ export default function ResultsTable({
             return (
               <tr
                 key={row.id}
-                className={`hover:bg-primary-50 dark:hover:bg-surface-700 ${checked ? "bg-primary-50 dark:bg-surface-700" : ""}`}
+                className={`hover:bg-slate-50 dark:hover:bg-surface-700 ${checked ? "bg-primary-50 dark:bg-surface-700" : ""}`}
               >
-                <td className="w-10 text-center whitespace-nowrap border-b border-slate-200 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2">
+                <td className="w-10 text-center whitespace-nowrap border-b border-slate-100 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2">
                   <input
                     type="checkbox"
                     checked={checked}
@@ -145,7 +145,7 @@ export default function ResultsTable({
                 {COLUMNS.map((col) => (
                   <td
                     key={col.key}
-                    className={`whitespace-nowrap border-b border-slate-200 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2 ${col.numeric ? "num" : ""}`}
+                    className={`whitespace-nowrap border-b border-slate-100 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2 ${col.numeric ? "num" : ""} ${col.key === "peakResult" || col.key === "baseResult" ? "font-semibold text-primary-600 dark:text-primary-300" : ""}`}
                   >
                     {col.key === "benchmark" ? (
                       <span title={row[col.key]}>
@@ -161,7 +161,7 @@ export default function ResultsTable({
                     )}
                   </td>
                 ))}
-                <td className="whitespace-nowrap border-b border-slate-200 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2">
+                <td className="whitespace-nowrap border-b border-slate-100 px-3 py-3 dark:border-surface-700 max-[479px]:px-2 max-[479px]:py-2">
                   {row.resultUrl ? (
                     <a
                       href={specUrl(row.resultUrl)}

@@ -255,7 +255,7 @@ export default function App() {
             collapsible={!isDesktop}
           />
 
-          <div className="mb-3 flex items-center justify-between text-sm text-slate-500 dark:text-slate-400 max-[479px]:flex-col max-[479px]:items-start max-[479px]:gap-1">
+          <div className="mb-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 max-[479px]:flex-col max-[479px]:items-start max-[479px]:gap-1">
             <span>
               Showing {pageData.length} of {total.toLocaleString()} results
             </span>
