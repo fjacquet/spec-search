@@ -14,97 +14,101 @@ export default function FilterBar({
 
   const activeCount = Object.values(filters).filter((v) => v !== "").length;
 
+  const grp = "flex items-center gap-2 max-[767px]:w-full";
+  const lbl = "text-xs text-slate-500 dark:text-slate-400";
+  const mob = "max-[767px]:min-h-11 max-[767px]:text-base";
+
   const filterContent = (
     <>
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-benchmark"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          Benchmark
-        </label>
-        <select
-          id="filter-benchmark"
-          value={filters.benchmark}
-          onChange={(e) => update("benchmark", e.target.value)}
-          className="field max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
-        >
-          <option value="">All</option>
-          {facets.benchmarks.map((b) => (
-            <option key={b} value={b}>
-              {suite.benchmarkLabels[b] ?? b} ({b})
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-vendor"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          Vendor
-        </label>
-        <select
-          id="filter-vendor"
-          value={filters.vendor}
-          onChange={(e) => update("vendor", e.target.value)}
-          className="field max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
-        >
-          <option value="">All</option>
-          {facets.vendors.map((v) => (
-            <option key={v} value={v}>
-              {v}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-processor"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
+      <div className="relative w-full">
+        <label htmlFor="filter-processor" className="sr-only">
           Processor
         </label>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+        >
+          <circle cx="9" cy="9" r="6" />
+          <path d="m14 14 4 4" />
+        </svg>
         <input
           id="filter-processor"
           type="text"
           autoComplete="off"
-          placeholder="e.g. Xeon Gold 6526Y"
+          placeholder="Search processor, e.g. Xeon Gold 6526Y"
           value={filters.processor}
           onChange={(e) => update("processor", e.target.value)}
-          className="field w-[200px] max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
+          className={`field-search ${mob}`}
         />
       </div>
 
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-system"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          System
-        </label>
-        <input
-          id="filter-system"
-          type="text"
-          autoComplete="off"
-          placeholder="e.g. R770"
-          value={filters.system}
-          onChange={(e) => update("system", e.target.value)}
-          className="field w-[200px] max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
-        />
-      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className={grp}>
+          <label htmlFor="filter-benchmark" className={lbl}>
+            Benchmark
+          </label>
+          <select
+            id="filter-benchmark"
+            value={filters.benchmark}
+            onChange={(e) => update("benchmark", e.target.value)}
+            className={`pill max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
+          >
+            <option value="">All</option>
+            {facets.benchmarks.map((b) => (
+              <option key={b} value={b}>
+                {suite.benchmarkLabels[b] ?? b} ({b})
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          id="filter-cores-label"
-          htmlFor="filter-min-cores"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          Cores
-        </label>
-        <div className="flex items-center gap-1 max-[767px]:gap-2">
+        <div className={grp}>
+          <label htmlFor="filter-vendor" className={lbl}>
+            Vendor
+          </label>
+          <select
+            id="filter-vendor"
+            value={filters.vendor}
+            onChange={(e) => update("vendor", e.target.value)}
+            className={`pill max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
+          >
+            <option value="">All</option>
+            {facets.vendors.map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={grp}>
+          <label htmlFor="filter-system" className={lbl}>
+            System
+          </label>
+          <input
+            id="filter-system"
+            type="text"
+            autoComplete="off"
+            placeholder="e.g. R770"
+            value={filters.system}
+            onChange={(e) => update("system", e.target.value)}
+            className={`pill w-[140px] max-[767px]:w-auto max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
+          />
+        </div>
+
+        <div className={grp}>
+          <label
+            id="filter-cores-label"
+            htmlFor="filter-min-cores"
+            className={lbl}
+          >
+            Cores
+          </label>
           <input
             id="filter-min-cores"
             type="number"
@@ -112,7 +116,7 @@ export default function FilterBar({
             placeholder="Min"
             value={filters.minCores}
             onChange={(e) => update("minCores", e.target.value)}
-            className="field w-[90px] max-[767px]:w-auto max-[767px]:min-h-11 max-[767px]:text-base max-[767px]:flex-1 max-[767px]:min-w-0"
+            className={`pill w-[80px] max-[767px]:w-auto max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
           />
           <span aria-hidden="true">-</span>
           <span id="filter-max-cores-name" className="sr-only">
@@ -126,51 +130,43 @@ export default function FilterBar({
             placeholder="Max"
             value={filters.maxCores}
             onChange={(e) => update("maxCores", e.target.value)}
-            className="field w-[90px] max-[767px]:w-auto max-[767px]:min-h-11 max-[767px]:text-base max-[767px]:flex-1 max-[767px]:min-w-0"
+            className={`pill w-[80px] max-[767px]:w-auto max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
           />
         </div>
-      </div>
 
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-min-peak"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          Min {suite.peakLabel}
-        </label>
-        <input
-          id="filter-min-peak"
-          type="number"
-          inputMode="decimal"
-          placeholder="0"
-          value={filters.minPeak}
-          onChange={(e) => update("minPeak", e.target.value)}
-          className="field w-[90px] max-[767px]:w-auto max-[767px]:min-h-11 max-[767px]:text-base"
-        />
-      </div>
+        <div className={grp}>
+          <label htmlFor="filter-min-peak" className={lbl}>
+            Min {suite.peakLabel}
+          </label>
+          <input
+            id="filter-min-peak"
+            type="number"
+            inputMode="decimal"
+            placeholder="0"
+            value={filters.minPeak}
+            onChange={(e) => update("minPeak", e.target.value)}
+            className={`pill w-[80px] max-[767px]:w-auto max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
+          />
+        </div>
 
-      <div className="flex flex-col gap-1 max-[767px]:w-full">
-        <label
-          htmlFor="filter-min-base"
-          className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400"
-        >
-          Min {suite.baseLabel}
-        </label>
-        <input
-          id="filter-min-base"
-          type="number"
-          inputMode="decimal"
-          placeholder="0"
-          value={filters.minBase}
-          onChange={(e) => update("minBase", e.target.value)}
-          className="field w-[90px] max-[767px]:w-auto max-[767px]:min-h-11 max-[767px]:text-base"
-        />
-      </div>
+        <div className={grp}>
+          <label htmlFor="filter-min-base" className={lbl}>
+            Min {suite.baseLabel}
+          </label>
+          <input
+            id="filter-min-base"
+            type="number"
+            inputMode="decimal"
+            placeholder="0"
+            value={filters.minBase}
+            onChange={(e) => update("minBase", e.target.value)}
+            className={`pill w-[80px] max-[767px]:w-auto max-[767px]:flex-1 max-[767px]:min-w-0 ${mob}`}
+          />
+        </div>
 
-      <div className="flex items-end max-[767px]:w-full">
         <button
           type="button"
-          className="btn max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
+          className="cursor-pointer border-none bg-transparent px-2 text-sm text-primary-500 hover:underline dark:text-primary-300 max-[767px]:min-h-11 max-[767px]:w-full max-[767px]:text-base"
           onClick={onClear}
         >
           Clear Filters
@@ -180,7 +176,7 @@ export default function FilterBar({
   );
 
   return (
-    <div className="mb-4 flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-surface-700 dark:bg-surface-800 md:flex-row md:flex-wrap md:gap-3 md:p-4">
+    <div className="panel mb-4 flex flex-col gap-3 p-3 md:p-4">
       {collapsible && (
         <button
           type="button"
