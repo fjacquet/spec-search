@@ -49,9 +49,9 @@ function formatDelta(toBeVal, asIsVal) {
 }
 
 const GRID_COL_HEADER =
-  "border-b-2 border-slate-200 bg-slate-50 px-3 py-3 text-[0.9rem] font-bold dark:border-surface-700 dark:bg-surface-800";
+  "border-b border-slate-200 bg-slate-100/80 px-3 py-3 text-[0.7rem] font-semibold uppercase tracking-wide text-slate-600 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
 const GRID_LABEL =
-  "border-b border-slate-200 bg-slate-50 px-3 py-2 text-[0.85rem] font-semibold text-slate-500 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
+  "border-b border-slate-200 bg-slate-50 px-3 py-2 text-[0.85rem] font-semibold text-slate-600 dark:border-surface-700 dark:bg-surface-800 dark:text-slate-400";
 const GRID_VALUE =
   "border-b border-slate-200 px-3 py-2 text-[0.85rem] dark:border-surface-700";
 const GRID_CHANGE =
@@ -63,7 +63,7 @@ function DesktopGrid({ systems, fields, suite }) {
   const [asIs, toBe] = systems;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-surface-700">
+    <div className="panel overflow-hidden">
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">
           Side-by-side comparison of As-Is and To-Be systems
@@ -136,10 +136,7 @@ function MobileComparison({ systems, fields, suite }) {
   return (
     <div>
       {systems.map((sys, i) => (
-        <div
-          key={sys.id}
-          className="mb-3 rounded-lg border border-slate-200 p-3 dark:border-surface-700"
-        >
+        <div key={sys.id} className="panel mb-3 p-3">
           <h3 className="mb-2 border-b border-slate-200 pb-1.5 text-[0.95rem] dark:border-surface-700">
             {roles[i]}: {sys.processor ?? "Unknown"}
           </h3>
@@ -157,7 +154,7 @@ function MobileComparison({ systems, fields, suite }) {
         </div>
       ))}
 
-      <div className="rounded-lg border border-primary-500 bg-primary-50 p-3 dark:border-primary-300 dark:bg-surface-800">
+      <div className="rounded-xl border border-primary-500 bg-primary-50 p-3 shadow-sm dark:border-primary-300 dark:bg-surface-800">
         <h3 className="mb-2 text-[0.9rem] text-primary-500 dark:text-primary-300">
           Changes (To-Be vs As-Is)
         </h3>
@@ -302,12 +299,12 @@ export default function ComparisonView({ systems, onClose, onSwap }) {
 
   return (
     <div className="py-4">
-      <div className="mb-6 flex items-center justify-between border-b-2 border-slate-200 pb-4 dark:border-surface-700">
+      <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4 dark:border-surface-700">
         <h2 className="text-xl">System Comparison</h2>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            className="cursor-pointer rounded border border-primary-500 bg-transparent px-4 py-2 text-sm text-primary-500 hover:bg-primary-500 hover:text-white dark:border-primary-300 dark:text-primary-300 dark:hover:bg-primary-300 dark:hover:text-surface-900"
+            className="btn px-4"
             onClick={onSwap}
             title="Swap As-Is and To-Be"
           >
@@ -361,7 +358,7 @@ export default function ComparisonView({ systems, onClose, onSwap }) {
       </div>
 
       <div
-        className="mb-8 grid grid-cols-2 gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-surface-700 dark:bg-surface-800 max-[767px]:grid-cols-1 max-[767px]:gap-4 max-[767px]:p-4"
+        className="panel mb-8 grid grid-cols-2 gap-6 p-6 max-[767px]:grid-cols-1 max-[767px]:gap-4 max-[767px]:p-4"
         ref={chartsRef}
       >
         <RadarChart systems={systems} labelA={asIsLabel} labelB={toBeLabel} />
