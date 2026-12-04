@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Restored `ignoreUntil` in `web/osv-scanner.toml`: the CI scanner rejects `effectiveUntil` (v1.12.2), which turned the Security workflow red.
+
 ## [1.12.2] - 2026-12-04
 
 ### Changed

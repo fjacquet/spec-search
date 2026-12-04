@@ -3,7 +3,7 @@
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
-effectiveUntil = 2027-01-30
+ignoreUntil = 2027-01-30
 reason = """
 glob AbortSignal cancellation bypass (published 2026-10-30, fixed in 14.0.2).
 Dev-only: build tooling (workbox-build, rimraf, i18n-check) pins glob ^11/^13, and no
