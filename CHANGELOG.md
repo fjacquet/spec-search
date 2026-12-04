@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.2] - 2026-12-04
+
+### Changed
+
+- Refreshed CPU2017, CPU2026 and JBB2015 datasets from spec.org: CPU2017
+  46,937 → 47,028 rows, CPU2026 655 → 819 rows, JBB2015 1,458 → 1,524 rows.
+  CPU2006 unchanged (retired). CSV schemas unchanged; MCP server's bundled
+  gzipped copies regenerated.
+- Minor dependency bumps: `vite` 8.4.1, `@vitejs/plugin-react` 6.3.1,
+  `@biomejs/biome` 2.6.10, `pptxgenjs-plus` 4.3.9, `cryptography` 51.0.1
+  (MCP lockfile). Dropped two obsolete osv-scanner ignores; `ignoreUntil`
+  renamed `effectiveUntil`.
+
 ## [1.12.1] - 2026-12-01
 
 ### Changed
