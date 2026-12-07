@@ -36,8 +36,7 @@
   },
   "overrides": {
     "image-size": "^2.0.4",
-    "glob": {
-      "minimatch": "^11.0.8"
-    }
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.10"
   }
 }
