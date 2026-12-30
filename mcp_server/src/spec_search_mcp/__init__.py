@@ -1,3 +1,3 @@
 """SPEC CPU2017 benchmark search MCP server."""
 
-__version__ = "1.12.4"
+__version__ = "1.13.0"
