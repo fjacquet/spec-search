@@ -2016,7 +2016,7 @@ wheels = [
 
 [[package]]
 name = "spec-search-mcp"
-version = "1.12.4"
+version = "1.13.0"
 source = { editable = "." }
 dependencies = [
     { name = "cryptography" },
